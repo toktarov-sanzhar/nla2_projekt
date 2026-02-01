@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage{geometry}
+\geometry{a4paper, left=25mm, right=25mm, top=25mm, bottom=25mm}
+
+\usepackage[czech]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\lstdefinestyle{mypython}{
+  language=Python,
+  basicstyle=\ttfamily\small,
+  numbers=left,
+  numberstyle=\tiny,
+  breaklines=true,
+  frame=single
+}
+
+\title{Srovnání komprese dat pomocí SVD a waveletové transformace}
+\author{Jméno Příjmení}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Úvod}
+Cílem tohoto projektu je porovnat účinnost komprese obrazových dat pomocí
+zkrácené singulární dekompozice (SVD) a waveletové transformace (Haar).
+Testování je provedeno na několika standardních obrazech.
+Porovnáván je poměr komprese, kvalita rekonstrukce a čas komprese a dekomprese.
+
+\section{Použité metody}
+
+\subsection{Komprese pomocí SVD}
+Obraz je reprezentován maticí $A \in \mathbb{R}^{m \times n}$.
+Pomocí singulární dekompozice je matice rozložena ve tvaru
+\[
+A = U \Sigma V^T.
+\]
+Pro kompresi je použita zkrácená aproximace řádu $k$, kdy je ponecháno pouze
+$k$ největších singulárních hodnot. Se zvyšujícím se $k$ roste kvalita
+rekonstrukce, avšak klesá poměr komprese.
+
+\subsection{Waveletová komprese}
+Druhou použitou metodou je waveletová transformace s Haarovým waveletem.
+Obraz je rozložen do několika úrovní a malé koeficienty jsou odstraněny pomocí
+prahování. Po aplikaci inverzní transformace je získána aproximace původního obrazu.
+Kvalita rekonstrukce závisí na volbě prahovacího parametru a počtu úrovní rozkladu.
+
+\subsection{Metriky hodnocení}
+Kvalita rekonstrukce je hodnocena pomocí střední kvadratické chyby (MSE)
+a signálově-šumového poměru (PSNR).
+Dále je měřen čas komprese a dekomprese.
+
+\section{Experimenty a výsledky}
+Experimenty byly provedeny na obrazech \texttt{camera}, \texttt{coins} a \texttt{astronaut}.
+Z výsledků vyplývá, že se zvyšujícím se počtem singulárních hodnot roste kvalita
+rekonstrukce u metody SVD, avšak za cenu nižší komprese.
+Waveletová komprese dosahuje při srovnatelném poměru komprese často vyšší kvality
+rekonstrukce a zároveň je výrazně rychlejší.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{results_camera_psnr.png}
+\caption{Závislost PSNR na poměru komprese pro obraz \texttt{camera}}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{results_camera_recon.png}
+\caption{Ukázka rekonstrukce obrazu: originál, SVD a Haar wavelet}
+\end{figure}
+
+\section{Závěr}
+Waveletová komprese (Haar) se ukázala jako rychlá a efektivní metoda,
+zejména při vyšších kompresních poměrech.
+Metoda SVD poskytuje stabilní a kvalitní rekonstrukci, avšak je výpočetně
+náročnější. Volba vhodné metody závisí na požadované kvalitě a rychlosti zpracování.
+
+\end{document}
